@@ -1363,7 +1363,572 @@
             }
         ];
 
+        // Company Announcements (Oct 23 to Dec 8, 2026) - seeded once; every card can be edited or deleted
+        const announcementsSeed = [
+            {
+                "id": 9000,
+                "title": "Account limits",
+                "description": "<p><em>Posted: Oct 23 and 25</em></p><p>Recent sign-ups still at the default 40% were moved to <strong>100%</strong> (DGS: signed up Sept 7 to Oct 19; GBS: July 6 to Oct 22). New accounts start at 100%.</p>",
+                "categories": [
+                    "Sports",
+                    "General"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9001,
+                "title": "NFL Less Juice Lines, higher limits",
+                "description": "<p><em>Posted: From Oct 25</em></p><p>Spreads and totals from <strong>$1 up to $1,000</strong>.</p>",
+                "categories": [
+                    "Sports"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9002,
+                "title": "Website Captcha",
+                "description": "<p><em>Posted: Oct 28</em></p><p>An extra security step for customers.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9003,
+                "title": "Free Plays ending in Push or Cancel",
+                "description": "<p><em>Posted: Oct 29</em></p><p>Not refunded automatically. A <strong>Push loses</strong> the Free Play. For a cancelled match the customer must ask Customer Service, and the claim goes to Floor Support.</p>",
+                "categories": [
+                    "Sports",
+                    "Bonuses"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9004,
+                "title": "Forced password resets",
+                "description": "<p><em>Posted: Oct 31</em></p><p>Affected accounts show a blank PIN field. Customers set a new password or PIN.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9005,
+                "title": "Dictate feature in Intercom",
+                "description": "<p><em>Posted: Nov 2</em></p><p>Chat agents can test voice-to-text directly in the chat window.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9006,
+                "title": "Refer a Friend",
+                "description": "<p><em>Posted: Nov 2 · confirmed Nov 25</em></p><p>First announced as ended on Oct 31, then extended. Confirmed <strong>still active</strong> on Nov 25.</p>",
+                "categories": [
+                    "Bonuses"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9007,
+                "title": "Automatic bonus crediting",
+                "description": "<p><em>Posted: Nov 2</em></p><p>Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away.</p>",
+                "categories": [
+                    "Bonuses"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9008,
+                "title": "Card decline guides",
+                "description": "<p><em>Posted: Nov 3</em></p><p>PayBridge and Cgate infographics were shared ahead of training.</p>",
+                "categories": [
+                    "Deposits"
+                ],
+                "emoji": "💳",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9009,
+                "title": "KYC document queries",
+                "description": "<p><em>Posted: Nov 3</em></p><p>State whether the documents are for a <strong>payout</strong> or a <strong>first-time deposit</strong>.</p>",
+                "categories": [
+                    "Payouts",
+                    "Deposits"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9010,
+                "title": "Card fraud claims",
+                "description": "<p><em>Posted: Nov 4</em></p><p>Escalate to the <strong>processing squad</strong> immediately.</p>",
+                "categories": [
+                    "Deposits",
+                    "General"
+                ],
+                "emoji": "💳",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9011,
+                "title": "Payout inquiries",
+                "description": "<p><em>Posted: Nov 7</em></p><p>Check for missing requirements or documents. <strong>Never</strong> share the queue position or mention request volume. Do not promise quick processing. The expected timeframe is <strong>72 hours</strong>.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9012,
+                "title": "Outbound calls",
+                "description": "<p><em>Posted: Nov 7</em></p><p>Start a new conversation with the \"+\" button and <strong>Phone call</strong>, not from a previous interaction.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9013,
+                "title": "Offering Less Juice",
+                "description": "<p><em>Posted: Nov 8 to 13</em></p><p>Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that.</p>",
+                "categories": [
+                    "Sports"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9014,
+                "title": "International accounts",
+                "description": "<p><em>Posted: Nov 9</em></p><p>Do <strong>not</strong> offer Less Juice. See the feature images in the Slack thread.</p>",
+                "categories": [
+                    "Sports"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9015,
+                "title": "Casino access requests",
+                "description": "<p><em>Posted: Nov 10</em></p><p>Tier 1 agents enable or disable casino rooms in GBS under Features. Document first-time requests in General Notes. Fortune Casino and Rebate Casino <strong>cannot</strong> be modified.</p>",
+                "categories": [
+                    "Casino",
+                    "General"
+                ],
+                "emoji": "🎰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9016,
+                "title": "Referral courtesy for selected long-time customers",
+                "description": "<p><em>Posted: Nov 11</em></p><p><strong>$200</strong> for referring a friend, only for accounts with the note. Same Refer a Friend rules apply.</p>",
+                "categories": [
+                    "Bonuses"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9017,
+                "title": "Same Game Parlay specials removed",
+                "description": "<p><em>Posted: Nov 13</em></p><p>No longer in Sports Pro after Nov 15. Direct players to <strong>Bet Builder &gt; Parlay Hub</strong> or <strong>Props &gt; Parlay</strong>.</p>",
+                "categories": [
+                    "Sports"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9018,
+                "title": "Password reset questions",
+                "description": "<p><em>Posted: Nov 17</em></p><p>Tell customers it is a precautionary security measure and ask them to create a strong password.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9019,
+                "title": "New VIP card style",
+                "description": "<p><em>Posted: Nov 19</em></p><p>The QR code is now on the <strong>back of the card</strong>, not the sleeve.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9020,
+                "title": "Special sign-up offers",
+                "description": "<p><em>Posted: Nov 19</em></p><p>For a specific set of potential players. Casino example on a $2,500 deposit: 50% on the first $500 plus 25% on the remaining $2,000, for a <strong>$750 bonus</strong> and <strong>$325,000 total rollover</strong>. Details are in the Bonus Calendar.</p>",
+                "categories": [
+                    "Bonuses",
+                    "Casino",
+                    "Deposits"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9021,
+                "title": "Upcoming promotions and website updates",
+                "description": "<p><em>Posted: Nov 20</em></p><p>See the presentation <em>\"Important Information &amp; New Promos - November\"</em> in Slack.</p>",
+                "categories": [
+                    "Bonuses",
+                    "General"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9022,
+                "title": "Affiliate Lotto Reward MA423",
+                "description": "<p><em>Posted: Nov 20</em></p><p>Live. All credits go through the <strong>Bonus Tool</strong>.</p>",
+                "categories": [
+                    "Bonuses",
+                    "Lottery"
+                ],
+                "emoji": "🎁",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9023,
+                "title": "Gobble, Spin and Win",
+                "description": "<p><em>Posted: Nov 22</em></p><p>Wager <strong>$100 daily</strong> to qualify, then every bet of <strong>$1 or more</strong> can trigger the Wheel of Wins.</p><ul><li>Eligible games: Ultimate Golden Dragon Inferno, Coins of Zeus, Coins of Dragon, Coins of Leprechaun.</li><li><strong>100 random $500 cash prizes</strong> each day.</li></ul>",
+                "categories": [
+                    "Bonuses",
+                    "Casino"
+                ],
+                "emoji": "🎰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9024,
+                "title": "Account notes",
+                "description": "<p><em>Posted: Nov 23</em></p><p>Enter notes at the bottom of each tab. Only the bonus program note in the Bonuses tab goes at the top. Send overloaded accounts to Floor Support.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9025,
+                "title": "Crown Casino Play and Win tournament",
+                "description": "<p><em>Posted: Nov 25</em></p><p>Working again. Customers participate automatically by playing the selected games.</p>",
+                "categories": [
+                    "Casino",
+                    "Bonuses"
+                ],
+                "emoji": "🎰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9026,
+                "title": "Canadian accounts",
+                "description": "<p><em>Posted: Nov 25</em></p><p>For sports, only <strong>Sports Pro</strong> and <strong>Less Juice Lines</strong>. Lotto and Casino remain available.</p>",
+                "categories": [
+                    "Sports",
+                    "General"
+                ],
+                "emoji": "⚽",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9027,
+                "title": "PIN verification in chat",
+                "description": "<p><em>Posted: Nov 26 to 28</em></p><p>Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does not match, follow standard verification.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9028,
+                "title": "Draws that do not take place",
+                "description": "<p><em>Posted: Nov 26</em></p><p>Wait at least <strong>24 hours</strong>, until the next scheduled draw has its numbers, before declaring No Action. An office closure does not by itself cancel a draw.</p>",
+                "categories": [
+                    "Lottery"
+                ],
+                "emoji": "🎟️",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9029,
+                "title": "Casino Player House promotion",
+                "description": "<p><em>Posted: Nov 27 · updated Dec 2</em></p><p>Live, with Sales contacting customers on its list.</p><ul><li>Add <strong>Free Spins or Free Chips</strong> before the Match Bonus.</li><li>In the Bonus Tool use only <strong>Betsoft Spins</strong> and <strong>Betsoft Chips</strong>.</li><li>Do <strong>not</strong> use Betsoft SuperBonus until further notice.</li></ul>",
+                "categories": [
+                    "Bonuses",
+                    "Casino"
+                ],
+                "emoji": "🎰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9030,
+                "title": "Official results required",
+                "description": "<p><em>Posted: Nov 27</em></p><p>Draws are graded only from the <strong>state's official website</strong>, even if other sources show results.</p>",
+                "categories": [
+                    "Lottery"
+                ],
+                "emoji": "🎟️",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9031,
+                "title": "Destiny Lotto soft launch",
+                "description": "<p><em>Posted: Nov 30</em></p><p>Visible to customers, with no marketing yet.</p><ul><li>Minimum wager <strong>$0.01</strong>.</li><li>Maximum payout <strong>$22,500</strong> per draw, per household.</li><li>Sales close <strong>20 minutes before</strong> the state's official cut-off.</li><li>Saved number lists can be moved over from Lotto Pro and Lotto Lux.</li></ul>",
+                "categories": [
+                    "Lottery",
+                    "General"
+                ],
+                "emoji": "🎟️",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9032,
+                "title": "Destiny Lotto admin",
+                "description": "<p><em>Posted: Nov 30</em></p><p>Available through Single Sign-On with Microsoft.</p>",
+                "categories": [
+                    "Lottery",
+                    "General"
+                ],
+                "emoji": "🎟️",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9033,
+                "title": "Website 2.0 is live",
+                "description": "<p><em>Posted: Dec 2</em></p><p>Launched at 6:00 AM and <strong>not announced to customers</strong>. Report anything unusual. See the Web 2.0 CS Guide for common questions.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9034,
+                "title": "Add BetAnything to your phone's home screen",
+                "description": "<p><em>Posted: Dec 3</em></p><p>Customers who ask for an app can follow the step-by-step guide.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9035,
+                "title": "Watchers: new internal chat for customers",
+                "description": "<p><em>Posted: Dec 5 · updated Dec 7</em></p><p>The launch moved from Tuesday to <strong>Wednesday morning, Dec 9</strong>. Review the Watchers CS Guide beforehand.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            }
+        ];
         let reminders = JSON.parse(localStorage.getItem('ba_reminders_v3')) || defaultReminders;
+        // One-time import: runs only once per browser, so anything deleted stays deleted
+        if (!localStorage.getItem('ba_seed_announcements_2026_12')) {
+            const have = new Set(reminders.map(r => r.id));
+            reminders = reminders.concat(announcementsSeed.filter(a => !have.has(a.id)));
+            localStorage.setItem('ba_seed_announcements_2026_12', 'true');
+            localStorage.setItem('ba_reminders_v3', JSON.stringify(reminders));
+        }
         let questions = JSON.parse(localStorage.getItem('ba_quiz_questions')) || defaultQuestions;
         let quizSubmissions = JSON.parse(localStorage.getItem('ba_quiz_submissions')) || [];
         let userStats = JSON.parse(localStorage.getItem('ba_user_stats')) || { xp: 120, streak: 2 };
