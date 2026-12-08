@@ -1934,7 +1934,7 @@
     .section-filter-btn:hover{border-color:var(--text);background:none}
     .section-filter-btn.active,.section-filter-btn.active[data-section],.section-filter-btn.active[data-section="all"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 
-    .update-archive{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;counter-reset:topic}
+    #homeUpdateArchive{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;counter-reset:topic}
     .topic{--topic:var(--accent);--on:#fff;counter-increment:topic;grid-column:span 6;border:0;border-radius:24px;background:var(--surface);overflow:hidden;box-shadow:none;color:var(--text)}
     .topic:nth-child(1){grid-column:span 5}
     .topic:nth-child(2){grid-column:span 7}
@@ -2030,7 +2030,8 @@
       .carousel-footer{padding:16px 26px 26px}
       .update-carousel .carousel-prev{right:84px;bottom:20px}
       .update-carousel .carousel-next{right:26px;bottom:20px}
-      .update-archive{grid-template-columns:1fr}
+      #homeUpdateArchive{grid-template-columns:1fr}
+      .app-header{position:relative}
       .topic,.topic:nth-child(n){grid-column:1/-1}
       .topic summary{min-height:190px}
       .topic-row{grid-template-columns:1fr;gap:6px}
@@ -2040,6 +2041,29 @@
       .archive-item.no-thumb{grid-template-columns:minmax(0,1fr)}
       .home-browse-card{margin-top:80px}
       .nav-btn{margin:0 8px}
+    }
+
+    /* editor: featured switch + quiz question */
+    .check-line{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;cursor:pointer}
+    .check-line input{width:18px;height:18px;accent-color:var(--accent)}
+    .quiz-fields{display:grid;gap:8px}
+    .quiz-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+    /* manager adapts to narrow screens */
+    @media (max-width:900px){
+      .manager-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .manager-grid,.manager-layout{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .manager-top{gap:10px}
+      .manager-card{padding:14px 16px}
+      .table-wrap table{min-width:0}
+      .table-wrap th:nth-child(4),.table-wrap td:nth-child(4){display:none}
+      .table-wrap th,.table-wrap td{padding-left:10px;padding-right:10px}
+      .quiz-answers{grid-template-columns:1fr}
+      .archive-head,.calendar-card-head{gap:12px}
+      .archive-controls{width:100%}
+      .calendar-layout{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -2356,6 +2380,24 @@
                 <div class="field">
                   <label for="newTakeaway">Key takeaway</label>
                   <input id="newTakeaway" type="text" placeholder="Short highlighted takeaway">
+                </div>
+                <div class="field full">
+                  <label class="check-line"><input type="checkbox" id="newFeatured" checked> Feature this update (shown in Featured and included in the quiz)</label>
+                </div>
+                <div class="field full quiz-fields">
+                  <label for="newQuizQuestion">Quiz question about this update (optional)</label>
+                  <input id="newQuizQuestion" type="text" placeholder="Question">
+                  <div class="quiz-answers">
+                    <input id="newQuizA0" type="text" placeholder="Answer A">
+                    <input id="newQuizA1" type="text" placeholder="Answer B">
+                    <input id="newQuizA2" type="text" placeholder="Answer C (optional)">
+                    <input id="newQuizA3" type="text" placeholder="Answer D (optional)">
+                  </div>
+                  <select id="newQuizCorrect" aria-label="Correct answer">
+                    <option value="0">Correct answer: A</option><option value="1">Correct answer: B</option>
+                    <option value="2">Correct answer: C</option><option value="3">Correct answer: D</option>
+                  </select>
+                  <input id="newQuizExplain" type="text" placeholder="Why it is correct (optional)">
                 </div>
                 <div class="field full upload">
                   <label for="heroUpload">Main image or screenshot</label>
@@ -4118,7 +4160,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "Who asks the customer for the PIN at the start of the chat?",
+            "answers": [
+              "Fin",
+              "The agent",
+              "The supervisor",
+              "Floor Support"
+            ],
+            "correct": 0,
+            "explanation": "Fin asks for the PIN; agents validate it before acting on the account."
+          }
+        ]
       },
       {
         "id": "ann-49",
@@ -4146,7 +4201,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "How long must you wait before declaring No Action on a draw that did not take place?",
+            "answers": [
+              "1 hour",
+              "At least 24 hours",
+              "Until the end of the week",
+              "No wait is needed"
+            ],
+            "correct": 1,
+            "explanation": "Wait at least 24 hours, until the next scheduled draw has its numbers."
+          }
+        ]
       },
       {
         "id": "ann-50",
@@ -4182,7 +4250,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "Which bonus types may be used in the Bonus Tool for this promotion?",
+            "answers": [
+              "Betsoft Spins and Betsoft Chips",
+              "Betsoft SuperBonus",
+              "Any bonus the customer asks for",
+              "Only cash credits"
+            ],
+            "correct": 0,
+            "explanation": "Use only Betsoft Spins and Betsoft Chips. SuperBonus is on hold."
+          }
+        ]
       },
       {
         "id": "ann-51",
@@ -4210,7 +4291,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "Where are lottery draws graded from?",
+            "answers": [
+              "The state's official website only",
+              "Any site that shows the results",
+              "Social media posts",
+              "The TV broadcast"
+            ],
+            "correct": 0,
+            "explanation": "Draws are graded only from the state's official website."
+          }
+        ]
       },
       {
         "id": "ann-52",
@@ -4242,7 +4336,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "What is the latest time to call a customer?",
+            "answers": [
+              "6 PM Costa Rica time",
+              "9 PM in the customer's local time",
+              "11 PM Eastern",
+              "There is no limit"
+            ],
+            "correct": 1,
+            "explanation": "No later than 9 PM in the customer's local time."
+          }
+        ]
       },
       {
         "id": "ann-53",
@@ -4279,7 +4386,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "What is the maximum payout per draw, per household, in Destiny Lotto?",
+            "answers": [
+              "$2,500",
+              "$10,000",
+              "$22,500",
+              "$100,000"
+            ],
+            "correct": 2,
+            "explanation": "Maximum payout is $22,500 per draw, per household."
+          }
+        ]
       },
       {
         "id": "ann-54",
@@ -4339,7 +4459,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "How was Website 2.0 launched?",
+            "answers": [
+              "At 6:00 AM, without announcing it to customers",
+              "With an email to all customers",
+              "Only for VIP accounts",
+              "It has not launched yet"
+            ],
+            "correct": 0,
+            "explanation": "It launched at 6:00 AM and was not announced to customers."
+          }
+        ]
       },
       {
         "id": "ann-56",
@@ -4367,7 +4500,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "What should you share with customers who ask for an app?",
+            "answers": [
+              "The step-by-step guide to add BetAnything to the home screen",
+              "A link to the app store",
+              "That there is no way to do it",
+              "A desktop installer"
+            ],
+            "correct": 0,
+            "explanation": "Customers who ask for an app can follow the step-by-step home screen guide."
+          }
+        ]
       },
       {
         "id": "ann-57",
@@ -4395,7 +4541,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "If Affiliates tags a Tier 2 for review, what must you wait for before processing?",
+            "answers": [
+              "The Tier 2 approval too",
+              "A callback from the customer",
+              "The Night Shift review",
+              "Nothing, process right away"
+            ],
+            "correct": 0,
+            "explanation": "Wait for the Tier 2 approval as well before processing."
+          }
+        ]
       },
       {
         "id": "ann-58",
@@ -4423,7 +4582,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "When does the Watchers launch happen?",
+            "answers": [
+              "Tuesday, Dec 8",
+              "Wednesday morning, Dec 9",
+              "Thursday, Dec 10",
+              "It is already live"
+            ],
+            "correct": 1,
+            "explanation": "The launch moved from Tuesday to Wednesday morning, Dec 9."
+          }
+        ]
       },
       {
         "id": "ann-59",
@@ -4457,7 +4629,20 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "After how many hours is a payout rejected under the new pending payouts task?",
+            "answers": [
+              "12 hours",
+              "24 hours",
+              "48 hours",
+              "72 hours"
+            ],
+            "correct": 1,
+            "explanation": "Tier 2 now rejects after 24 hours instead of 72."
+          }
+        ]
       },
       {
         "id": "ann-60",
@@ -4487,11 +4672,24 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "quiz": [
+          {
+            "question": "Which of these is one of the three mandatory payout checks?",
+            "answers": [
+              "Respect weekly limits based on average deposits",
+              "Send every payout to Floor Support",
+              "Reject all pending payouts after 72 hours",
+              "Skip calling customers with pending requirements"
+            ],
+            "correct": 0,
+            "explanation": "The three checks: weekly limits by average deposits, no authorized payouts stuck in pending, and calling customers with pending requirements."
+          }
+        ]
       }
     ];
 
-    const questions = [
+    const legacyQuestions = [
       {category:"Casino Promotion", question:"What percentage of cashback can customers receive when playing Huff & Wolf?", answers:["15%","25%","30%","50%"], correct:1, explanation:"The promotion awards 25% cashback on net losses."},
       {category:"Casino Promotion", question:"What is the maximum cashback amount available for Huff & Wolf?", answers:["$100","$125","$150","No maximum"], correct:1, explanation:"The promotion is capped at $125."},
       {category:"Classic Casino", question:"How much note history will now display in the Classic Casino admin?", answers:["The last 7 days","The last 15 days","The last month","The complete history"], correct:2, explanation:"The Classic Casino admin now only shows notes from the last month."},
@@ -4501,6 +4699,26 @@
       {category:"Sports Rules", question:"What is the maximum number of legs allowed in a parlay?", answers:["10","12","15","20"], correct:2, explanation:"A parlay can have up to 15 legs."},
       {category:"Lottery Pro", question:"What must be located before processing Lottery Pro rewards?", answers:["The customer’s first deposit","The customer’s last recorded balance","The current available balance","The last payout date"], correct:1, explanation:"Agents must locate the customer's last recorded balance before processing rewards."}
     ];
+
+    // The original 8 questions belong to the 5 sample updates.
+    const legacyQuizMap = {"upd-1":[0,1],"upd-2":[2,3],"upd-3":[4,5],"upd-4":[6],"upd-5":[7]};
+    function legacyQuizFor(id){
+      return (legacyQuizMap[id] || []).map(index => {
+        const item = legacyQuestions[index];
+        return {question:item.question,answers:[...item.answers],correct:item.correct,explanation:item.explanation};
+      });
+    }
+
+    // The quiz is built from the quiz questions attached to the featured updates.
+    let questions = [];
+    function refreshQuestions(){
+      questions = [];
+      requiredUpdates().forEach(update => {
+        (update.quiz || []).forEach(item => {
+          questions.push({category:update.category,question:item.question,answers:item.answers,correct:item.correct,explanation:item.explanation || "",updateId:update.id});
+        });
+      });
+    }
 
     const defaultCalendarHighlights = [
       {
@@ -4649,6 +4867,8 @@
         id:update.id,
         category:update.category,
         section:update.section || "General",
+        featured:!!update.featured,
+        quiz:Array.isArray(update.quiz) ? update.quiz : [],
         title:update.title,
         summary:update.summary,
         body:update.body,
@@ -4796,6 +5016,7 @@
       }
       seedAnnouncements();
       migrateProcessingCategories();
+      migrateFeaturedAndQuiz();
     }
 
     function seedAnnouncements(){
@@ -4808,6 +5029,26 @@
     }
 
     // Processing items show their topic (Payouts, Deposits, General) instead of "Processing Announcement".
+    function migrateFeaturedAndQuiz(){
+      let changed = false;
+      const known = new Map([...defaultUpdates,...announcementUpdates].map(item => [item.id,item]));
+      state.updates.forEach(item => {
+        if(!Array.isArray(item.quiz) || (!item.quiz.length && !item.quizTouched && known.has(item.id))){
+          const source = known.get(item.id);
+          item.quiz = source && Array.isArray(source.quiz) && source.quiz.length ? JSON.parse(JSON.stringify(source.quiz)) : legacyQuizFor(item.id);
+          changed = true;
+        }
+      });
+      // One-time: the 6 newest updates start as featured; after that it is fully manual.
+      const FEATURE_KEY = "ba-news-featured-init-v1";
+      if(!safeStorage.getItem(FEATURE_KEY)){
+        [...state.updates].sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,6).forEach(item => { item.featured = true; });
+        safeStorage.setItem(FEATURE_KEY,"true");
+        changed = true;
+      }
+      if(changed) saveState();
+    }
+
     function migrateProcessingCategories(){
       let changed = false;
       // Older saves did not store the filter category; restore it from the built-in data.
@@ -5137,9 +5378,13 @@
       return requiredUpdates().filter(item => state.reviewed.includes(item.id)).length;
     }
 
+    function featuredHasQuiz(){
+      return requiredUpdates().some(item => (item.quiz || []).length);
+    }
+
     function quizUnlocked(){
       const required = requiredUpdates();
-      return required.length > 0 && requiredReviewedCount() === required.length;
+      return required.length > 0 && featuredHasQuiz() && requiredReviewedCount() === required.length;
     }
 
     function updateProgressPanels(){
@@ -5156,8 +5401,10 @@
       $("#startQuizBtn").disabled = !quizUnlocked();
       $("#ctaTitle").textContent = quizUnlocked() ? "Knowledge check unlocked" : "Knowledge check locked";
       $("#ctaCopy").textContent = quizUnlocked()
-        ? "Featured updates reviewed. You can now take the quiz."
-        : `Review ${total - reviewed} more featured update${total - reviewed === 1 ? "" : "s"} to unlock the quiz.`;
+        ? `Featured updates reviewed. ${questions.length} question${questions.length === 1 ? "" : "s"} ready.`
+        : (total === 0 ? "No featured updates yet."
+          : (!featuredHasQuiz() ? "The featured updates have no quiz questions yet."
+          : `Review ${total - reviewed} more featured update${total - reviewed === 1 ? "" : "s"} to unlock the quiz.`));
     }
 
     function cardHtml(update, reviewed){
@@ -5187,8 +5434,9 @@
       `;
     }
 
+    // Featured = updates marked as featured (newest first). No cap.
     function carouselItems(){
-      return [...state.updates].sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,6);
+      return state.updates.filter(item => item.featured).sort((a,b) => String(b.date).localeCompare(String(a.date)));
     }
 
     function currentCarouselUpdate(){
@@ -5204,8 +5452,9 @@
       const stage = $("#carouselStage");
       const dots = $("#carouselDots");
       if(!update){
-        stage.innerHTML = "";
+        stage.innerHTML = '<div class="archive-empty" style="padding:56px 26px">No featured updates yet. Managers can feature any update from the Update Library.</div>';
         dots.innerHTML = "";
+        $("#carouselCounter").textContent = "00 / 00";
         return;
       }
 
@@ -5377,6 +5626,7 @@
     }
 
     function renderHome(){
+      refreshQuestions();
       renderHomeHeader();
       renderCarousel();
       updateProgressPanels();
@@ -5507,6 +5757,7 @@
     }
 
     function startQuiz(){
+      refreshQuestions();
       if(!quizUnlocked()){
         showToast("Review the featured updates before starting the quiz.","warning");
         return;
@@ -5605,6 +5856,7 @@
       $("#breakdownSummary").textContent = `${correct} / ${questions.length} correct`;
       $("#breakdownList").innerHTML = state.responses.map(item => {
         const question = questions[item.questionIndex];
+        if(!question) return "";
         return `
           <div class="break-item">
             <div class="break-icon ${item.correct ? 'ok' : 'bad'}">${item.correct ? '✓' : '×'}</div>
@@ -5788,12 +6040,15 @@
                       <span class="tag">${formatDate(update.date)}</span>
                       ${update.image ? '<span class="tag done">Image</span>' : '<span class="tag">Text only</span>'}
                       ${(update.screenshots || []).length ? `<span class="tag done">${update.screenshots.length} SC</span>` : ""}
+                      ${update.featured ? '<span class="tag done">★ Featured</span>' : ""}
+                      ${(update.quiz || []).length ? `<span class="tag">Quiz ${(update.quiz || []).length}</span>` : ""}
                       ${update.updatedAt ? '<span class="tag">Edited</span>' : ""}
                     </div>
                   </div>
                   <div class="archive-actions">
                     <button class="btn ghost" data-archive-action="preview" data-id="${update.id}" type="button">Preview</button>
                     <button class="btn primary" data-archive-action="edit" data-id="${update.id}" type="button">Edit update</button>
+                    <button class="btn soft" data-archive-action="feature" data-id="${update.id}" type="button">${update.featured ? "Unfeature" : "Feature"}</button>
                     <button class="btn soft" data-archive-action="highlight" data-id="${update.id}" type="button">Highlight date</button>
                     <button class="btn danger" data-archive-action="delete" data-id="${update.id}" type="button">Delete</button>
                   </div>
@@ -6107,6 +6362,9 @@
       $("#newBody").value = "";
       $("#newAction").value = "";
       $("#newTakeaway").value = "";
+      $("#newFeatured").checked = true;
+      ["#newQuizQuestion","#newQuizA0","#newQuizA1","#newQuizA2","#newQuizA3","#newQuizExplain"].forEach(id => { $(id).value = ""; });
+      $("#newQuizCorrect").value = "0";
       $("#heroUpload").value = "";
       $("#screensUpload").value = "";
       $("#screensCaption").value = "";
@@ -6142,6 +6400,12 @@
       $("#newBody").value = (update.body || []).join("\n\n");
       $("#newAction").value = update.action || "";
       $("#newTakeaway").value = update.takeaway || "";
+      $("#newFeatured").checked = !!update.featured;
+      const firstQuiz = (update.quiz || [])[0];
+      $("#newQuizQuestion").value = firstQuiz ? firstQuiz.question : "";
+      [0,1,2,3].forEach(i => { $(`#newQuizA${i}`).value = firstQuiz && firstQuiz.answers[i] ? firstQuiz.answers[i] : ""; });
+      $("#newQuizCorrect").value = String(firstQuiz ? firstQuiz.correct : 0);
+      $("#newQuizExplain").value = firstQuiz ? (firstQuiz.explanation || "") : "";
       $("#screensCaption").value = update.screenshotNote || "";
       cachedHeroUrl = update.image || "";
       cachedScreenUrls = [...(update.screenshots || [])];
@@ -6176,6 +6440,25 @@
       const takeaway = $("#newTakeaway").value.trim() || summary;
       const note = $("#screensCaption").value.trim();
       const existing = state.updates.find(item => item.id === state.editingUpdateId);
+
+      let quiz = existing && Array.isArray(existing.quiz) ? existing.quiz.slice(1) : [];
+      const quizQuestion = $("#newQuizQuestion").value.trim();
+      if(quizQuestion){
+        const rawAnswers = [0,1,2,3].map(i => $(`#newQuizA${i}`).value.trim());
+        const correctRaw = Number($("#newQuizCorrect").value);
+        if(rawAnswers.filter(Boolean).length < 2 || !rawAnswers[correctRaw]){
+          showToast("Quiz question needs at least two answers, and the correct one must be filled in.","error");
+          return;
+        }
+        const answers = rawAnswers.filter(Boolean);
+        quiz.unshift({
+          question:quizQuestion,
+          answers,
+          correct:answers.indexOf(rawAnswers[correctRaw]),
+          explanation:$("#newQuizExplain").value.trim()
+        });
+      }
+
       const update = {
         ...(existing || {}),
         id:existing ? existing.id : `upd-${Date.now()}`,
@@ -6198,6 +6481,8 @@
         image:cachedHeroUrl || "",
         screenshots:[...cachedScreenUrls],
         screenshotNote:note,
+        featured:$("#newFeatured").checked,
+        quiz,
         sessionOnly:false,
         updatedAt:new Date().toISOString()
       };
@@ -6235,6 +6520,36 @@
       renderHome();
       renderManager();
       showToast(wasEditing ? "Local update changes saved." : "Local update published.","success");
+    }
+
+    async function toggleFeatured(id){
+      if(state.role !== "manager"){
+        showToast("Manager access is required.","warning");
+        return;
+      }
+      const update = state.updates.find(item => item.id === id);
+      if(!update) return;
+      const next = {...update,featured:!update.featured,updatedAt:new Date().toISOString()};
+
+      if(state.sharedMode){
+        try{
+          await apiRequest(`/updates/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(next)});
+          await syncSharedContent({silent:true});
+        } catch(error){
+          console.error(error);
+          showToast(error.message || "Unable to change the featured status.","error");
+          return;
+        }
+      } else {
+        state.updates[state.updates.findIndex(item => item.id === id)] = next;
+        state.carouselIndex = 0;
+        if(!saveState()) return;
+      }
+
+      refreshQuestions();
+      renderHome();
+      renderManager();
+      showToast(next.featured ? "Added to Featured and the quiz." : "Removed from Featured and the quiz.","success");
     }
 
     async function deleteUpdate(id){
@@ -6656,6 +6971,7 @@
         if(button.dataset.archiveAction === "edit") startEditUpdate(id);
         if(button.dataset.archiveAction === "highlight") prepareHighlightFromUpdate(id);
         if(button.dataset.archiveAction === "delete") deleteUpdate(id);
+        if(button.dataset.archiveAction === "feature") toggleFeatured(id);
       });
 
       $("#calendarToggleBtn").onclick = () => {
