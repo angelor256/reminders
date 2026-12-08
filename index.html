@@ -2059,7 +2059,7 @@
           </div>
           <div class="hero2-progress" aria-label="Your progress">
             <div class="progress-line">
-              <span>Reviewed</span>
+              <span>Featured read</span>
               <div class="track"><span id="reviewTrack"></span></div>
               <strong id="reviewLabel">0 / 0</strong>
             </div>
@@ -5041,13 +5041,23 @@
       return state.reviewed.filter(id => state.updates.some(item => item.id === id)).length;
     }
 
+    // The quiz only requires the featured updates (the 6 newest), not the whole library.
+    function requiredUpdates(){
+      return carouselItems();
+    }
+
+    function requiredReviewedCount(){
+      return requiredUpdates().filter(item => state.reviewed.includes(item.id)).length;
+    }
+
     function quizUnlocked(){
-      return reviewedCount() === state.updates.length && state.updates.length > 0;
+      const required = requiredUpdates();
+      return required.length > 0 && requiredReviewedCount() === required.length;
     }
 
     function updateProgressPanels(){
-      const reviewed = reviewedCount();
-      const total = state.updates.length;
+      const reviewed = requiredReviewedCount();
+      const total = requiredUpdates().length;
       const reviewedPercent = total ? Math.round((reviewed / total) * 100) : 0;
       $("#reviewTrack").style.width = `${reviewedPercent}%`;
       $("#reviewLabel").textContent = `${reviewed} / ${total}`;
@@ -5059,8 +5069,8 @@
       $("#startQuizBtn").disabled = !quizUnlocked();
       $("#ctaTitle").textContent = quizUnlocked() ? "Knowledge check unlocked" : "Knowledge check locked";
       $("#ctaCopy").textContent = quizUnlocked()
-        ? "All updates reviewed. You can now complete the 8-question quiz."
-        : `Review ${state.updates.length - reviewed} more update${state.updates.length - reviewed === 1 ? "" : "s"} to unlock the quiz.`;
+        ? "Featured updates reviewed. You can now take the quiz."
+        : `Review ${total - reviewed} more featured update${total - reviewed === 1 ? "" : "s"} to unlock the quiz.`;
     }
 
     function cardHtml(update, reviewed){
@@ -5408,7 +5418,7 @@
 
     function startQuiz(){
       if(!quizUnlocked()){
-        showToast("Review every update before starting the quiz.","warning");
+        showToast("Review the featured updates before starting the quiz.","warning");
         return;
       }
       state.quizIndex = 0;
