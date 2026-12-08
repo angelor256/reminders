@@ -1929,6 +1929,382 @@
             localStorage.setItem('ba_seed_announcements_2026_12', 'true');
             localStorage.setItem('ba_reminders_v3', JSON.stringify(reminders));
         }
+        // Processing Announcements (Oct 23 to Dec 8, 2026) - seeded once; every card can be edited or deleted
+        const processingSeed = [
+            {
+                "id": 9100,
+                "title": "IDology bypass note",
+                "description": "<p><em>Posted: Oct 23</em></p><p>Use <em>\"IDology verification bypassed due to a failed attempt\"</em> with name and date.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9101,
+                "title": "FTD, processor, scrubber and velocity inquiries",
+                "description": "<p><em>Posted: Oct 24</em></p><p>Tag the person in charge of that area until everyone is trained.</p>",
+                "categories": [
+                    "Deposits",
+                    "General"
+                ],
+                "emoji": "💳",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9102,
+                "title": "New account note in NSU",
+                "description": "<p><em>Posted: Oct 25</em></p><p>The 40% house limit note is no longer needed.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9103,
+                "title": "Crypto payouts in Iovation",
+                "description": "<p><em>Posted: Oct 27</em></p><p>Review every request. For a new device or any scrubber alert:</p><ul><li><strong>Hold</strong> the payout.</li><li>Request KYC and phone verification.</li><li>Report the account to a Tier 2 or Floor Support.</li></ul>",
+                "categories": [
+                    "Payouts",
+                    "General"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9104,
+                "title": "Real customers affected by these checks",
+                "description": "<p><em>Posted: Oct 27</em></p><p>If they struggle with the document pictures, review with supervisors, Floor Support or Lyn.</p>",
+                "categories": [
+                    "Payouts",
+                    "General"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9105,
+                "title": "VIP payouts with third-party sports action",
+                "description": "<p><em>Posted: Reposted Oct 30</em></p><p>Send the account to Risk for review, but <strong>process the payout without waiting</strong>.</p>",
+                "categories": [
+                    "Payouts",
+                    "Sports"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9106,
+                "title": "Full Payout Review Process",
+                "description": "<p><em>Posted: Oct 31</em></p><p>Updated in the Help Center. The newest changes are in red.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9107,
+                "title": "Password reset email",
+                "description": "<p><em>Posted: Oct 31</em></p><p>Affected accounts were emailed through certification, so replies may arrive there.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9108,
+                "title": "Shared wallets",
+                "description": "<p><em>Posted: Oct 31</em></p><p>Flag payouts in the queue that use the <strong>same wallet</strong>, a sign of hacked accounts.</p>",
+                "categories": [
+                    "Payouts",
+                    "General"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9109,
+                "title": "Related accounts with Lotto winnings",
+                "description": "<p><em>Posted: Nov 2</em></p><p>Report to cs-lotto if the related account won on the same drawing. Hold only if cumulative winnings exceed <strong>$100,000</strong>.</p>",
+                "categories": [
+                    "Payouts",
+                    "Lottery"
+                ],
+                "emoji": "🎟️",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9110,
+                "title": "Processor status in the Balances task",
+                "description": "<p><em>Posted: Nov 2</em></p><p>Report which processors are paused and why, along with crypto balances.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9111,
+                "title": "VIP tag in GBS",
+                "description": "<p><em>Posted: Nov 8</em></p><p>VIPs are now tagged. Always check payout notes as well.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9112,
+                "title": "Automated and Night Shift payout review",
+                "description": "<p><em>Posted: Nov 9</em></p><p>Stopped, to focus on the pending queue.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9113,
+                "title": "Check GBS after processing",
+                "description": "<p><em>Posted: Nov 9</em></p><p>Confirm the funds were deducted.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9114,
+                "title": "Older DigitalLabs deposits",
+                "description": "<p><em>Posted: Nov 11</em></p><p>Verify them on a blockchain explorer. Credit with <strong>BTCDigitalLabs_V4BTC</strong> or <strong>BTCDigitalLabs_V4LTC</strong>, then notify DigitalLabs on Telegram and the Audit Team.</p>",
+                "categories": [
+                    "Deposits"
+                ],
+                "emoji": "💳",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9115,
+                "title": "Zelle emails",
+                "description": "<p><em>Posted: Nov 14</em></p><p>Assigned automatically. Agents on the Zelle task must show <strong>\"Emails\"</strong> availability.</p>",
+                "categories": [
+                    "Deposits"
+                ],
+                "emoji": "💳",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9116,
+                "title": "Crypto payout final review",
+                "description": "<p><em>Posted: Nov 18</em></p><p>Send ready crypto payouts to Alfred before processing, through Floor Support.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9117,
+                "title": "Floor Support check",
+                "description": "<p><em>Posted: Nov 19</em></p><p>No need to keep sending payouts to Floor Support just in case. Keep reviewing carefully for unusual requests.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9118,
+                "title": "Compromised accounts",
+                "description": "<p><em>Posted: Nov 20</em></p><p>Review the warning signs in the image posted in Slack, and flag any other unusual activity.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9119,
+                "title": "Seating arrangement",
+                "description": "<p><em>Posted: Nov 22</em></p><p>The two desks in front of Lyn's and David's row are reserved for <strong>Tier 2 Processing Specialists</strong>.</p>",
+                "categories": [
+                    "General"
+                ],
+                "emoji": "💡",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9120,
+                "title": "Times to call customers",
+                "description": "<p><em>Posted: Reposted Nov 27</em></p><p>No later than <strong>9 PM in the customer's local time</strong>.</p>",
+                "categories": [
+                    "Payouts",
+                    "General"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9121,
+                "title": "Affiliate payouts",
+                "description": "<p><em>Posted: Dec 3</em></p><p>If Affiliates tags a Tier 2 for review, wait for the <strong>Tier 2 approval</strong> too before processing.</p>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9122,
+                "title": "Pending payouts task",
+                "description": "<p><em>Posted: Dec 5 · starting the week of Dec 7</em></p><p>Assigned to <strong>Tier 2 only</strong> (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority.</p><ul><li>Review each payout from scratch.</li><li>Leave notes in the payout manager and GBS.</li><li>Call or email.</li><li>Reject after <strong>24 hours</strong> instead of 72.</li><li>Report errors.</li></ul>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            },
+            {
+                "id": 9123,
+                "title": "Three mandatory payout checks",
+                "description": "<p><em>Posted: Dec 8</em></p><ul><li>Respect <strong>weekly limits</strong> based on average deposits.</li><li>Make sure authorized payouts do <strong>not stay stuck in pending</strong>.</li><li>Call customers who have pending requirements when required.</li></ul>",
+                "categories": [
+                    "Payouts"
+                ],
+                "emoji": "💰",
+                "reactions": {
+                    "👍": 0,
+                    "🔥": 0,
+                    "📌": 0,
+                    "👀": 0
+                }
+            }
+        ];
+        if (!localStorage.getItem('ba_seed_processing_2026_12')) {
+            const have2 = new Set(reminders.map(r => r.id));
+            reminders = reminders.concat(processingSeed.filter(a => !have2.has(a.id)));
+            localStorage.setItem('ba_seed_processing_2026_12', 'true');
+            localStorage.setItem('ba_reminders_v3', JSON.stringify(reminders));
+        }
         let questions = JSON.parse(localStorage.getItem('ba_quiz_questions')) || defaultQuestions;
         let quizSubmissions = JSON.parse(localStorage.getItem('ba_quiz_submissions')) || [];
         let userStats = JSON.parse(localStorage.getItem('ba_user_stats')) || { xp: 120, streak: 2 };
