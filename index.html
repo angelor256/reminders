@@ -2065,6 +2065,16 @@
       .archive-controls{width:100%}
       .calendar-layout{grid-template-columns:1fr}
     }
+
+    /* rich detail blocks inside the update modal */
+    .article-body a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    .detail-table{overflow-x:auto;margin:10px 0;border:1px solid var(--border);border-radius:12px}
+    .detail-table table{min-width:0;width:100%;border-collapse:collapse;font-size:14px}
+    .detail-table th,.detail-table td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+    .detail-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+    .detail-table tr:last-child td{border-bottom:0}
+    .detail-img{margin:12px 0}
+    .detail-img img{display:block;max-width:100%;max-height:520px;height:auto;border-radius:12px;border:1px solid var(--border)}
   </style>
 </head>
 <body>
@@ -2380,6 +2390,8 @@
                 <div class="field">
                   <label for="newTakeaway">Key takeaway</label>
                   <input id="newTakeaway" type="text" placeholder="Short highlighted takeaway">
+                  <label for="newLinks">Links (one per line: Label | URL)</label>
+                  <textarea id="newLinks" placeholder="Slack post | https://..."></textarea>
                 </div>
                 <div class="field full">
                   <label class="check-line"><input type="checkbox" id="newFeatured" checked> Feature this update (shown in Featured and included in the quiz)</label>
@@ -2744,6 +2756,87 @@
     // Company + Processing announcements (Oct 23 to Dec 8, 2026). Imported once per browser; every item can be deleted from the Update Library.
     const announcementUpdates = [
       {
+        "id": "ann-02",
+        "category": "General",
+        "section": "General",
+        "title": "IDology bypass note",
+        "summary": "New standard note. See the full process below.",
+        "body": [
+          "New standard note. See the full process below."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "New standard note. See the full process below.",
+        "date": "2026-10-23",
+        "theme": "var(--img-b)",
+        "heroLabel": "General",
+        "side": [
+          [
+            "Posted",
+            "Oct 23"
+          ],
+          [
+            "Source",
+            "Processing announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "IDology deposit failures",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Applies when a customer cannot deposit because of IDology and no deposit attempts are recorded. Do not ask for full name or date of birth.",
+                "links": []
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Bypass the Identity Scrub.",
+                    "links": []
+                  },
+                  {
+                    "text": "After the first deposit, request KYC in BackOffice. Requesting it earlier blocks the whole cashier.",
+                    "links": []
+                  },
+                  {
+                    "text": "Tell the customer to send ID and proof of address within 48 hours, or the account will be closed.",
+                    "links": []
+                  },
+                  {
+                    "text": "Leave the note: \"IDology verification bypassed due to a failed attempt. Name XX/XX/XX\".",
+                    "links": []
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Original post and clarification (Oct 19)",
+                "links": [
+                  {
+                    "label": "Original post and clarification (Oct 19)",
+                    "url": "https://betanysports.enterprise.slack.com/archives/C05KNUXMTTJ/p1792440414232349"
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "text": "New account limits, original post",
+                "links": [
+                  {
+                    "label": "New account limits, original post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1792984383387889?thread_ts=1792811072.509809&cid=C05JWA4FHM3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "ann-01",
         "category": "Company Announcement",
         "section": "Sports",
@@ -2770,34 +2863,6 @@
           [
             "Also in",
             "General"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-02",
-        "category": "General",
-        "section": "General",
-        "title": "IDology bypass note",
-        "summary": "Use \"IDology verification bypassed due to a failed attempt\" with name and date.",
-        "body": [
-          "Use \"IDology verification bypassed due to a failed attempt\" with name and date."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Use \"IDology verification bypassed due to a failed attempt\" with name and date.",
-        "date": "2026-10-23",
-        "theme": "var(--img-b)",
-        "heroLabel": "General",
-        "side": [
-          [
-            "Posted",
-            "Oct 23"
-          ],
-          [
-            "Source",
-            "Processing announcements"
           ]
         ],
         "screenshots": [],
@@ -2836,34 +2901,6 @@
         "screenshotNote": ""
       },
       {
-        "id": "ann-04",
-        "category": "Company Announcement",
-        "section": "Sports",
-        "title": "NFL Less Juice Lines, higher limits",
-        "summary": "Spreads and totals from $1 up to $1,000.",
-        "body": [
-          "Spreads and totals from $1 up to $1,000."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Spreads and totals from $1 up to $1,000.",
-        "date": "2026-10-25",
-        "theme": "var(--img-e)",
-        "heroLabel": "Sports",
-        "side": [
-          [
-            "Posted",
-            "From Oct 25"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
         "id": "ann-05",
         "category": "General",
         "section": "General",
@@ -2892,21 +2929,45 @@
         "screenshotNote": ""
       },
       {
+        "id": "ann-04",
+        "category": "Company Announcement",
+        "section": "Sports",
+        "title": "NFL Less Juice Lines, higher limits",
+        "summary": "Spreads and totals from $1 up to $1,000.",
+        "body": [
+          "Spreads and totals from $1 up to $1,000."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Spreads and totals from $1 up to $1,000.",
+        "date": "2026-10-25",
+        "theme": "var(--img-e)",
+        "heroLabel": "Sports",
+        "side": [
+          [
+            "Posted",
+            "From Oct 25"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": ""
+      },
+      {
         "id": "ann-06",
         "category": "Payouts",
         "section": "Payouts",
         "title": "Crypto payouts in Iovation",
-        "summary": "Review every request. For a new device or any scrubber alert:",
+        "summary": "Review every request. For a new device or any scrubber alert, hold the payout, request KYC and phone verification, and report the account to a Tier 2 or Floor Support.",
         "body": [
-          "Review every request. For a new device or any scrubber alert:"
+          "Review every request. For a new device or any scrubber alert, hold the payout, request KYC and phone verification, and report the account to a Tier 2 or Floor Support."
         ],
-        "bullets": [
-          "Hold the payout.",
-          "Request KYC and phone verification.",
-          "Report the account to a Tier 2 or Floor Support."
-        ],
+        "bullets": [],
         "action": "",
-        "takeaway": "Review every request. For a new device or any scrubber alert:",
+        "takeaway": "Review every request. For a new device or any scrubber alert, hold the payout, request KYC and phone verification, and report the account to a Tier 2 or Floor Support.",
         "date": "2026-10-27",
         "theme": "var(--img-a)",
         "heroLabel": "Payouts",
@@ -2985,7 +3046,28 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Website Captcha screen",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Customers see a \"Security Check\" page saying multiple login attempts were detected, with an \"I am human\" box. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1793160056582989"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image15.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-09",
@@ -3037,7 +3119,7 @@
         "side": [
           [
             "Posted",
-            "Reposted Oct 30"
+            "First posted Oct 3, reposted Oct 30"
           ],
           [
             "Source",
@@ -3046,34 +3128,6 @@
           [
             "Also in",
             "Sports"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-11",
-        "category": "Company Announcement",
-        "section": "General",
-        "title": "Forced password resets",
-        "summary": "Affected accounts show a blank PIN field. Customers set a new password or PIN.",
-        "body": [
-          "Affected accounts show a blank PIN field. Customers set a new password or PIN."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Affected accounts show a blank PIN field. Customers set a new password or PIN.",
-        "date": "2026-10-31",
-        "theme": "var(--img-b)",
-        "heroLabel": "General",
-        "side": [
-          [
-            "Posted",
-            "Oct 31"
-          ],
-          [
-            "Source",
-            "Company announcements"
           ]
         ],
         "screenshots": [],
@@ -3105,7 +3159,52 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "links": [
+          {
+            "label": "Help Center",
+            "url": "https://8867594.kb.help/full-payout-review-process/"
+          }
+        ],
+        "details": [
+          {
+            "title": "Payout links",
+            "blocks": [
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Full Payout Review Process",
+                    "links": [
+                      {
+                        "label": "Full Payout Review Process",
+                        "url": "https://8867594.kb.help/full-payout-review-process/"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "VIP third-party sports action, original post",
+                    "links": [
+                      {
+                        "label": "VIP third-party sports action, original post",
+                        "url": "https://betanysports.enterprise.slack.com/archives/C05KMMTGWRW/p1791072116872509"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "VIP tag: a \"VIP\" switch next to the home phone on the GBS Personal tab. Slack post",
+                    "links": [
+                      {
+                        "label": "Slack post",
+                        "url": "https://betanysportschat.slack.com/archives/C05KNUXMTTJ/p1794166502364519"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-13",
@@ -3133,7 +3232,28 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Password reset email",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "The email says unusual login activity was detected and the login password was reset. It asks for a new, unique password and says this does not imply unauthorized transactions. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05KNUXMTTJ/p1793494279791859"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/p-image2.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-14",
@@ -3168,80 +3288,24 @@
         "screenshotNote": ""
       },
       {
-        "id": "ann-15",
+        "id": "ann-11",
         "category": "Company Announcement",
         "section": "General",
-        "title": "Dictate feature in Intercom",
-        "summary": "Chat agents can test voice-to-text directly in the chat window.",
+        "title": "Forced password resets",
+        "summary": "Affected accounts show a blank PIN field. Customers set a new password or PIN.",
         "body": [
-          "Chat agents can test voice-to-text directly in the chat window."
+          "Affected accounts show a blank PIN field. Customers set a new password or PIN."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "Chat agents can test voice-to-text directly in the chat window.",
-        "date": "2026-11-02",
+        "takeaway": "Affected accounts show a blank PIN field. Customers set a new password or PIN.",
+        "date": "2026-10-31",
         "theme": "var(--img-b)",
         "heroLabel": "General",
         "side": [
           [
             "Posted",
-            "Nov 2"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-16",
-        "category": "Company Announcement",
-        "section": "Bonuses",
-        "title": "Refer a Friend",
-        "summary": "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25.",
-        "body": [
-          "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25.",
-        "date": "2026-11-02",
-        "theme": "var(--img-c)",
-        "heroLabel": "Bonuses",
-        "side": [
-          [
-            "Posted",
-            "Nov 2 · confirmed Nov 25"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-17",
-        "category": "Company Announcement",
-        "section": "Bonuses",
-        "title": "Automatic bonus crediting",
-        "summary": "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away.",
-        "body": [
-          "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away.",
-        "date": "2026-11-02",
-        "theme": "var(--img-c)",
-        "heroLabel": "Bonuses",
-        "side": [
-          [
-            "Posted",
-            "Nov 2"
+            "Oct 31"
           ],
           [
             "Source",
@@ -3312,6 +3376,101 @@
         "screenshotNote": ""
       },
       {
+        "id": "ann-15",
+        "category": "Company Announcement",
+        "section": "General",
+        "title": "Dictate feature in Intercom",
+        "summary": "Chat agents can test voice-to-text directly in the chat window.",
+        "body": [
+          "Chat agents can test voice-to-text directly in the chat window."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Chat agents can test voice-to-text directly in the chat window.",
+        "date": "2026-11-02",
+        "theme": "var(--img-b)",
+        "heroLabel": "General",
+        "side": [
+          [
+            "Posted",
+            "Nov 2"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Dictate in Intercom",
+            "blocks": [
+              {
+                "type": "img",
+                "src": "images/c-image2.webp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ann-16",
+        "category": "Company Announcement",
+        "section": "Bonuses",
+        "title": "Refer a Friend",
+        "summary": "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25.",
+        "body": [
+          "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "First announced as ended on Oct 31, then extended. Confirmed still active on Nov 25.",
+        "date": "2026-11-02",
+        "theme": "var(--img-c)",
+        "heroLabel": "Bonuses",
+        "side": [
+          [
+            "Posted",
+            "Nov 2, confirmed Nov 25"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": ""
+      },
+      {
+        "id": "ann-17",
+        "category": "Company Announcement",
+        "section": "Bonuses",
+        "title": "Automatic bonus crediting",
+        "summary": "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away.",
+        "body": [
+          "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Offer it to players who request a manual credit. For new enrollments, tell them the bonus is automatic and activate it right away.",
+        "date": "2026-11-02",
+        "theme": "var(--img-c)",
+        "heroLabel": "Bonuses",
+        "side": [
+          [
+            "Posted",
+            "Nov 2"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": ""
+      },
+      {
         "id": "ann-20",
         "category": "Company Announcement",
         "section": "Deposits",
@@ -3337,7 +3496,72 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Card decline reference",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "First identify the source of the decline, then read the exact message. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1793733779255199"
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Source",
+                  "Typical messages",
+                  "What to do"
+                ],
+                "rows": [
+                  [
+                    "Bank / issuer",
+                    "Insufficient funds, Do Not Honor (05), Invalid CVV, Expired card",
+                    "Customer checks card details or funds, or contacts the bank"
+                  ],
+                  [
+                    "Cashier (internal)",
+                    "Velocity or amount limit exceeded, Profile not eligible, Country not allowed",
+                    "Check the customer's profile and limits"
+                  ],
+                  [
+                    "Gateway (PayBridge / Cgate)",
+                    "Invalid merchant key, Merchant not enabled, BIN in blacklist",
+                    "Contact the processor or try another card"
+                  ],
+                  [
+                    "Risk / fraud",
+                    "High risk, Fraud suspected, Risk check failed",
+                    "Stop attempts and escalate"
+                  ],
+                  [
+                    "3DS authentication",
+                    "3DS failed, 3D give up, SCA required",
+                    "Guide the customer through authentication"
+                  ],
+                  [
+                    "Technical",
+                    "Timeout, Network error, System error (96)",
+                    "Check the final status before retrying"
+                  ]
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image16.webp"
+              },
+              {
+                "type": "img",
+                "src": "images/c-image17.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-21",
@@ -3457,35 +3681,28 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-25",
-        "category": "Company Announcement",
-        "section": "Sports",
-        "title": "Offering Less Juice",
-        "summary": "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that.",
-        "body": [
-          "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that.",
-        "date": "2026-11-08",
-        "theme": "var(--img-e)",
-        "heroLabel": "Sports",
-        "side": [
-          [
-            "Posted",
-            "Nov 8 to 13"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Starting an outbound call",
+            "blocks": [
+              {
+                "type": "img",
+                "src": "images/c-image19.webp"
+              },
+              {
+                "type": "p",
+                "text": "Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794062109894449"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-26",
@@ -3516,24 +3733,24 @@
         "screenshotNote": ""
       },
       {
-        "id": "ann-27",
+        "id": "ann-25",
         "category": "Company Announcement",
         "section": "Sports",
-        "title": "International accounts",
-        "summary": "Do not offer Less Juice. See the feature images in the Slack thread.",
+        "title": "Offering Less Juice",
+        "summary": "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that.",
         "body": [
-          "Do not offer Less Juice. See the feature images in the Slack thread."
+          "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "Do not offer Less Juice. See the feature images in the Slack thread.",
-        "date": "2026-11-09",
+        "takeaway": "Offer it to sports players. As of Nov 13 there is no need to remind customers of the new NFL risk limit, because Betty handles that.",
+        "date": "2026-11-08",
         "theme": "var(--img-e)",
         "heroLabel": "Sports",
         "side": [
           [
             "Posted",
-            "Nov 9"
+            "Nov 8 to 13"
           ],
           [
             "Source",
@@ -3541,7 +3758,32 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Less Juice Lines messaging",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "The site banner and Betty both tell customers they can bet up to $1,000 on NFL with half the juice. Less Juice Lines become available the day of the game. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794167909092609"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image11.webp"
+              },
+              {
+                "type": "img",
+                "src": "images/c-image12.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-28",
@@ -3600,6 +3842,83 @@
         "screenshotNote": ""
       },
       {
+        "id": "ann-27",
+        "category": "Company Announcement",
+        "section": "Sports",
+        "title": "International accounts",
+        "summary": "Do not offer Less Juice. See the feature images in the Slack thread.",
+        "body": [
+          "Do not offer Less Juice. See the feature images in the Slack thread."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Do not offer Less Juice. See the feature images in the Slack thread.",
+        "date": "2026-11-09",
+        "theme": "var(--img-e)",
+        "heroLabel": "Sports",
+        "side": [
+          [
+            "Posted",
+            "Nov 9"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Features by account type",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Account",
+                  "Blocked",
+                  "Enabled"
+                ],
+                "rows": [
+                  [
+                    "Canadian",
+                    "Live Betting, In-Game, Props, Bet Builder",
+                    "Less Juice Lines, Sports Pro, all casinos, all lottos"
+                  ],
+                  [
+                    "International",
+                    "Less Juice Lines, Sports Pro, Props, Racebook",
+                    "Live Betting, In-Game, all casinos, all lottos, Bet Builder"
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Slack posts: Canadian · International",
+                "links": [
+                  {
+                    "label": "Canadian",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795658391497559"
+                  },
+                  {
+                    "label": "International",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794237835327549"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image9.webp"
+              },
+              {
+                "type": "img",
+                "src": "images/c-image10.webp"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "ann-30",
         "category": "Company Announcement",
         "section": "Casino",
@@ -3626,6 +3945,55 @@
           [
             "Also in",
             "General"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Casino access in GBS",
+            "blocks": [
+              {
+                "type": "img",
+                "src": "images/c-image18.webp"
+              },
+              {
+                "type": "p",
+                "text": "Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794341059362489"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ann-32",
+        "category": "Deposits",
+        "section": "Deposits",
+        "title": "Older DigitalLabs deposits",
+        "summary": "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team.",
+        "body": [
+          "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team.",
+        "date": "2026-11-11",
+        "theme": "var(--img-d)",
+        "heroLabel": "Deposits",
+        "side": [
+          [
+            "Posted",
+            "Nov 11"
+          ],
+          [
+            "Source",
+            "Processing announcements"
           ]
         ],
         "screenshots": [],
@@ -3660,34 +4028,6 @@
         "screenshotNote": ""
       },
       {
-        "id": "ann-32",
-        "category": "Deposits",
-        "section": "Deposits",
-        "title": "Older DigitalLabs deposits",
-        "summary": "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team.",
-        "body": [
-          "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Verify them on a blockchain explorer. Credit with BTCDigitalLabs_V4BTC or BTCDigitalLabs_V4LTC, then notify DigitalLabs on Telegram and the Audit Team.",
-        "date": "2026-11-11",
-        "theme": "var(--img-d)",
-        "heroLabel": "Deposits",
-        "side": [
-          [
-            "Posted",
-            "Nov 11"
-          ],
-          [
-            "Source",
-            "Processing announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
         "id": "ann-33",
         "category": "Company Announcement",
         "section": "Sports",
@@ -3713,7 +4053,32 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Same Game Parlay alternatives",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ready-made parlays are in Bet Builder > Parlay Hub, and custom ones in Props > Parlays. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794609569841889"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image13.webp"
+              },
+              {
+                "type": "img",
+                "src": "images/c-image14.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-34",
@@ -3800,66 +4165,6 @@
         "screenshotNote": ""
       },
       {
-        "id": "ann-37",
-        "category": "Company Announcement",
-        "section": "General",
-        "title": "New VIP card style",
-        "summary": "The QR code is now on the back of the card, not the sleeve.",
-        "body": [
-          "The QR code is now on the back of the card, not the sleeve."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "The QR code is now on the back of the card, not the sleeve.",
-        "date": "2026-11-19",
-        "theme": "var(--img-b)",
-        "heroLabel": "General",
-        "side": [
-          [
-            "Posted",
-            "Nov 19"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-38",
-        "category": "Company Announcement",
-        "section": "Bonuses",
-        "title": "Special sign-up offers",
-        "summary": "For a specific set of potential players. Casino example on a $2,500 deposit: 50% on the first $500 plus 25% on the remaining $2,000, for a $750 bonus and $325,000 total rollover. Details…",
-        "body": [
-          "For a specific set of potential players. Casino example on a $2,500 deposit: 50% on the first $500 plus 25% on the remaining $2,000, for a $750 bonus and $325,000 total rollover. Details are in the Bonus Calendar."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "For a specific set of potential players. Casino example on a $2,500 deposit: 50% on the first $500 plus 25% on the remaining $2,000, for a $750 bonus and $325,000 total rollover. Details…",
-        "date": "2026-11-19",
-        "theme": "var(--img-c)",
-        "heroLabel": "Bonuses",
-        "side": [
-          [
-            "Posted",
-            "Nov 19"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ],
-          [
-            "Also in",
-            "Casino, Deposits"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
         "id": "ann-39",
         "category": "Payouts",
         "section": "Payouts",
@@ -3888,17 +4193,221 @@
         "screenshotNote": ""
       },
       {
+        "id": "ann-37",
+        "category": "Company Announcement",
+        "section": "General",
+        "title": "New VIP card style",
+        "summary": "The QR code is now on the back of the card, not the sleeve.",
+        "body": [
+          "The QR code is now on the back of the card, not the sleeve."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "The QR code is now on the back of the card, not the sleeve.",
+        "date": "2026-11-19",
+        "theme": "var(--img-b)",
+        "heroLabel": "General",
+        "side": [
+          [
+            "Posted",
+            "Nov 19"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "New VIP card",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Printed card in a die-cut \"What if?\" sleeve. The QR code on the back of the card unlocks the customer's VIP perks. Slack post and PDF",
+                "links": [
+                  {
+                    "label": "Slack post and PDF",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795128473838539"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image1.webp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ann-38",
+        "category": "Company Announcement",
+        "section": "Bonuses",
+        "title": "Special sign-up offers",
+        "summary": "For a specific set of potential players. Details below and in the Bonus Calendar.",
+        "body": [
+          "For a specific set of potential players. Details below and in the Bonus Calendar."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "For a specific set of potential players. Details below and in the Bonus Calendar.",
+        "date": "2026-11-19",
+        "theme": "var(--img-c)",
+        "heroLabel": "Bonuses",
+        "side": [
+          [
+            "Posted",
+            "Nov 19"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ],
+          [
+            "Also in",
+            "Casino, Deposits"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "links": [
+          {
+            "label": "Bonus Calendar",
+            "url": "https://betanysports.notion.site/2026-Calendar-for-CS-Clerks-1b9c3eae24e8808d8b91d9e0ec69d005?p=414c3eae24e8809caa0acd2314096ab3&pm=s"
+          }
+        ],
+        "details": [
+          {
+            "title": "Special sign-up offer terms",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Product",
+                  "First part",
+                  "Second part",
+                  "Rollover"
+                ],
+                "rows": [
+                  [
+                    "Sports",
+                    "100% free play up to $500",
+                    "50% free play up to $2,500 (maximum total $1,500)",
+                    "8x"
+                  ],
+                  [
+                    "Casino",
+                    "50% cashback up to $500",
+                    "25% on the rest up to $2,500",
+                    "100x"
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795127695130739"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image7.webp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ann-42",
+        "category": "General",
+        "section": "General",
+        "title": "Compromised accounts",
+        "summary": "Follow the payout security checklist below, and flag any other unusual activity.",
+        "body": [
+          "Follow the payout security checklist below, and flag any other unusual activity."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Follow the payout security checklist below, and flag any other unusual activity.",
+        "date": "2026-11-20",
+        "theme": "var(--img-b)",
+        "heroLabel": "General",
+        "side": [
+          [
+            "Posted",
+            "Nov 20"
+          ],
+          [
+            "Source",
+            "Processing announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Payout security checklist",
+            "blocks": [
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Hacker IPs: check for 217.60.78.108, 217.60.78.102 and 45.141.215.116.",
+                    "links": []
+                  },
+                  {
+                    "text": "Credit adjustments: look for unexpected ones, especially i15843 (adding funds) and i16153 (reversing funds).",
+                    "links": []
+                  },
+                  {
+                    "text": "Account information: check name, email, address and phones. GBS and BackOffice may not match.",
+                    "links": []
+                  },
+                  {
+                    "text": "Balances: verify unusually high amounts, such as $100,000, before proceeding.",
+                    "links": []
+                  },
+                  {
+                    "text": "Creation details: watch for new sign-ups showing old creation dates.",
+                    "links": []
+                  },
+                  {
+                    "text": "Account numbers: investigate irregular identifiers. Examples are in the Slack image.",
+                    "links": [
+                      {
+                        "label": "Slack image",
+                        "url": "https://betanysportschat.slack.com/archives/C05KNUXMTTJ/p1795209215192249"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/p-image1.webp"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "ann-40",
         "category": "Company Announcement",
         "section": "Bonuses",
         "title": "Upcoming promotions and website updates",
-        "summary": "See the presentation \"Important Information & New Promos - November\" in Slack.",
+        "summary": "See the presentation in Slack. Dates were still to be confirmed, expected the week of Nov 23.",
         "body": [
-          "See the presentation \"Important Information & New Promos - November\" in Slack."
+          "See the presentation in Slack. Dates were still to be confirmed, expected the week of Nov 23."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "See the presentation \"Important Information & New Promos - November\" in Slack.",
+        "takeaway": "See the presentation in Slack. Dates were still to be confirmed, expected the week of Nov 23.",
         "date": "2026-11-20",
         "theme": "var(--img-c)",
         "heroLabel": "Bonuses",
@@ -3917,27 +4426,33 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "links": [
+          {
+            "label": "Presentation in Slack",
+            "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795195661855829"
+          }
+        ]
       },
       {
         "id": "ann-41",
         "category": "Company Announcement",
         "section": "Bonuses",
         "title": "Affiliate Lotto Reward MA423",
-        "summary": "Live. All credits go through the Bonus Tool.",
+        "summary": "First Deposit Bonus of 50 free lottery tickets. Full details below.",
         "body": [
-          "Live. All credits go through the Bonus Tool."
+          "First Deposit Bonus of 50 free lottery tickets. Full details below."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "Live. All credits go through the Bonus Tool.",
+        "takeaway": "First Deposit Bonus of 50 free lottery tickets. Full details below.",
         "date": "2026-11-20",
         "theme": "var(--img-c)",
         "heroLabel": "Bonuses",
         "side": [
           [
             "Posted",
-            "Nov 20"
+            "Nov 20, updated Dec 8"
           ],
           [
             "Source",
@@ -3949,70 +4464,120 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-42",
-        "category": "General",
-        "section": "General",
-        "title": "Compromised accounts",
-        "summary": "Review the warning signs in the image posted in Slack, and flag any other unusual activity.",
-        "body": [
-          "Review the warning signs in the image posted in Slack, and flag any other unusual activity."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Review the warning signs in the image posted in Slack, and flag any other unusual activity.",
-        "date": "2026-11-20",
-        "theme": "var(--img-b)",
-        "heroLabel": "General",
-        "side": [
-          [
-            "Posted",
-            "Nov 20"
-          ],
-          [
-            "Source",
-            "Processing announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
-      },
-      {
-        "id": "ann-43",
-        "category": "Company Announcement",
-        "section": "Bonuses",
-        "title": "Gobble, Spin and Win",
-        "summary": "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins.",
-        "body": [
-          "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins."
-        ],
-        "bullets": [
-          "Eligible games: Ultimate Golden Dragon Inferno, Coins of Zeus, Coins of Dragon, Coins of Leprechaun.",
-          "100 random $500 cash prizes each day."
-        ],
-        "action": "",
-        "takeaway": "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins.",
-        "date": "2026-11-22",
-        "theme": "var(--img-c)",
-        "heroLabel": "Bonuses",
-        "side": [
-          [
-            "Posted",
-            "Nov 22"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ],
-          [
-            "Also in",
-            "Casino"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Affiliate Lotto Reward MA423",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Customers registered under affiliate code MA423 get 50 free $0.25 lottery tickets ($12.50 value) on a first deposit of $50 or more.",
+                "links": []
+              },
+              {
+                "type": "img",
+                "src": "images/c-image3.webp"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Detail",
+                  "Terms"
+                ],
+                "rows": [
+                  [
+                    "Bonus code",
+                    "PRO50FREE"
+                  ],
+                  [
+                    "Platform",
+                    "Lotto Pro or Lotto Lux, player's choice"
+                  ],
+                  [
+                    "Period",
+                    "Ongoing, no expiration"
+                  ],
+                  [
+                    "Rollover",
+                    "1× on deposit + bonus, lottery action on Pro or Lux only"
+                  ],
+                  [
+                    "Payouts",
+                    "After both deposit and bonus have been wagered once"
+                  ],
+                  [
+                    "Restrictions",
+                    "One credit per player (one platform). Cannot be combined with other bonuses"
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "text": "How to credit",
+                "links": []
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Open the Bonus Tool and go to Affiliates.",
+                    "links": []
+                  },
+                  {
+                    "text": "Select LottoLux FP Aff or LottoPro FP Aff, based on the customer's choice.",
+                    "links": []
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "text": "The Bonus Tool credits the reward directly to the Lottery admin. Always use the tool and do not credit manually through the admins. The tool also checks that it is a first deposit, the affiliate code, and whether the bonus was already given.",
+                "links": []
+              },
+              {
+                "type": "p",
+                "text": "Reminders",
+                "links": []
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Strictly for first-time depositors.",
+                    "links": []
+                  },
+                  {
+                    "text": "Customers should ideally claim within 24 hours of the qualifying deposit. Exceptions can be considered, so reach out to the lottery team.",
+                    "links": []
+                  },
+                  {
+                    "text": "The rollover can be completed on Pro or Lux, whichever platform was credited.",
+                    "links": []
+                  },
+                  {
+                    "text": "If a customer mentions PRO50FREE but is not registered under MA423, report it in cs-lotto for review.",
+                    "links": [
+                      {
+                        "label": "cs-lotto",
+                        "url": "https://betanysports.enterprise.slack.com/archives/C05JY1G76DQ"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "text": "The original MA423 post is in cs-lotto.",
+                "links": [
+                  {
+                    "label": "cs-lotto",
+                    "url": "https://betanysports.enterprise.slack.com/archives/C05JY1G76DQ/p1795199099102049"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-44",
@@ -4041,6 +4606,55 @@
         ],
         "screenshots": [],
         "screenshotNote": ""
+      },
+      {
+        "id": "ann-43",
+        "category": "Company Announcement",
+        "section": "Bonuses",
+        "title": "Gobble, Spin and Win",
+        "summary": "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins. Eligible games: Ultimate Golden Dragon Inferno, Coins of Zeus, Coins of Dragon, Coins of…",
+        "body": [
+          "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins. Eligible games: Ultimate Golden Dragon Inferno, Coins of Zeus, Coins of Dragon, Coins of Leprechaun. 100 random cash prizes worth $500 in total each day ($3,500 overall)."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Wager $100 daily to qualify, then every bet of $1 or more can trigger the Wheel of Wins. Eligible games: Ultimate Golden Dragon Inferno, Coins of Zeus, Coins of Dragon, Coins of…",
+        "date": "2026-11-22",
+        "theme": "var(--img-c)",
+        "heroLabel": "Bonuses",
+        "side": [
+          [
+            "Posted",
+            "Nov 22 to 28"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ],
+          [
+            "Also in",
+            "Casino"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "links": [
+          {
+            "label": "Promo details",
+            "url": "https://app.notion.com/p/betanysports/Gobble-Spin-Win-413c3eae24e880ccb82dcd676d22468d?source=copy_link"
+          }
+        ],
+        "details": [
+          {
+            "title": "Gobble, Spin and Win artwork",
+            "blocks": [
+              {
+                "type": "img",
+                "src": "images/c-image6.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-45",
@@ -4100,7 +4714,28 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Crown Casino Play and Win",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "500 cash prizes, $43,900 total, top prize $10,000, no minimum bet. About four and a half days remained on Nov 25. Slack post",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795620276528029"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image8.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-47",
@@ -4132,20 +4767,69 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Features by account type",
+            "blocks": [
+              {
+                "type": "table",
+                "head": [
+                  "Account",
+                  "Blocked",
+                  "Enabled"
+                ],
+                "rows": [
+                  [
+                    "Canadian",
+                    "Live Betting, In-Game, Props, Bet Builder",
+                    "Less Juice Lines, Sports Pro, all casinos, all lottos"
+                  ],
+                  [
+                    "International",
+                    "Less Juice Lines, Sports Pro, Props, Racebook",
+                    "Live Betting, In-Game, all casinos, all lottos, Bet Builder"
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Slack posts: Canadian · International",
+                "links": [
+                  {
+                    "label": "Canadian",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795658391497559"
+                  },
+                  {
+                    "label": "International",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1794237835327549"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image9.webp"
+              },
+              {
+                "type": "img",
+                "src": "images/c-image10.webp"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "ann-48",
         "category": "Company Announcement",
         "section": "General",
         "title": "PIN verification in chat",
-        "summary": "Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does…",
+        "summary": "Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does not…",
         "body": [
           "Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does not match, follow standard verification."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does…",
+        "takeaway": "Fin asks for the PIN at the start of the chat. Agents must validate it before acting on the account, and only need to ask again if the one given was incorrect. If it is missing or does not…",
         "date": "2026-11-26",
         "theme": "var(--img-b)",
         "heroLabel": "General",
@@ -4217,28 +4901,90 @@
         ]
       },
       {
+        "id": "ann-52",
+        "category": "Payouts",
+        "section": "Payouts",
+        "title": "Times to call customers",
+        "summary": "Between 8 AM and 9 PM in the customer's local time. See the details below.",
+        "body": [
+          "Between 8 AM and 9 PM in the customer's local time. See the details below."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "Between 8 AM and 9 PM in the customer's local time. See the details below.",
+        "date": "2026-11-27",
+        "theme": "var(--img-a)",
+        "heroLabel": "Payouts",
+        "side": [
+          [
+            "Posted",
+            "Feb 14, corrected Jun 24, reposted Nov 27"
+          ],
+          [
+            "Source",
+            "Processing announcements"
+          ],
+          [
+            "Also in",
+            "General"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Customer contact times",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Call between 8 AM and 9 PM in the customer's local time. The original Feb 14 rule allowed up to 10 PM; the Jun 24 correction set 9 PM. Original · Correction",
+                "links": [
+                  {
+                    "label": "Original",
+                    "url": "https://betanysports.enterprise.slack.com/archives/C05KNUXMTTJ/p1771096986384359"
+                  },
+                  {
+                    "label": "Correction",
+                    "url": "https://betanysportschat.slack.com/archives/C05KNUXMTTJ/p1782337781041799"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What is the latest time to call a customer?",
+            "answers": [
+              "6 PM Costa Rica time",
+              "9 PM in the customer's local time",
+              "11 PM Eastern",
+              "There is no limit"
+            ],
+            "correct": 1,
+            "explanation": "No later than 9 PM in the customer's local time."
+          }
+        ]
+      },
+      {
         "id": "ann-50",
         "category": "Company Announcement",
         "section": "Bonuses",
         "title": "Casino Player House promotion",
-        "summary": "Live, with Sales contacting customers on its list.",
+        "summary": "Live, with Sales contacting customers on its list. Add Free Spins or Free Chips before the Match Bonus. In the Bonus Tool use only Betsoft Spins and Betsoft Chips. Do not use Betsoft…",
         "body": [
-          "Live, with Sales contacting customers on its list."
+          "Live, with Sales contacting customers on its list. Add Free Spins or Free Chips before the Match Bonus. In the Bonus Tool use only Betsoft Spins and Betsoft Chips. Do not use Betsoft SuperBonus until further notice."
         ],
-        "bullets": [
-          "Add Free Spins or Free Chips before the Match Bonus.",
-          "In the Bonus Tool use only Betsoft Spins and Betsoft Chips.",
-          "Do not use Betsoft SuperBonus until further notice."
-        ],
+        "bullets": [],
         "action": "",
-        "takeaway": "Live, with Sales contacting customers on its list.",
+        "takeaway": "Live, with Sales contacting customers on its list. Add Free Spins or Free Chips before the Match Bonus. In the Bonus Tool use only Betsoft Spins and Betsoft Chips. Do not use Betsoft…",
         "date": "2026-11-27",
         "theme": "var(--img-c)",
         "heroLabel": "Bonuses",
         "side": [
           [
             "Posted",
-            "Nov 27 · updated Dec 2"
+            "Nov 27, updated Dec 2"
           ],
           [
             "Source",
@@ -4251,6 +4997,122 @@
         ],
         "screenshots": [],
         "screenshotNote": "",
+        "details": [
+          {
+            "title": "Casino Player House terms",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Call offers, all with a $50 minimum deposit, a 100% match and 10 free chips. Slack post · Bonus Tool",
+                "links": [
+                  {
+                    "label": "Slack post",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1795792933024829"
+                  },
+                  {
+                    "label": "Bonus Tool",
+                    "url": "https://basbonuscs.5050.ag/bonus"
+                  }
+                ]
+              },
+              {
+                "type": "img",
+                "src": "images/c-image4.webp"
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Tier",
+                  "Customer",
+                  "Match up to",
+                  "Free spins (slots)",
+                  "Spin value",
+                  "Free chip value"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "First deposit, no KYC",
+                    "$50",
+                    "100",
+                    "$0.10",
+                    "$3.00"
+                  ],
+                  [
+                    "2",
+                    "First deposit, KYC",
+                    "$150",
+                    "175",
+                    "$0.10",
+                    "$5.00"
+                  ],
+                  [
+                    "3",
+                    "Existing, LTP under -5k",
+                    "$100",
+                    "150",
+                    "$0.40",
+                    "$7.50"
+                  ],
+                  [
+                    "4",
+                    "Existing, LTP -5k to -10k",
+                    "$150",
+                    "200",
+                    "$0.40",
+                    "$10.00"
+                  ],
+                  [
+                    "5",
+                    "Existing, LTP -10k or greater",
+                    "$250",
+                    "250",
+                    "$0.40",
+                    "$12.50"
+                  ]
+                ]
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Email offers (non-responders), $50 minimum: first deposit gets 250 spins; reactivation gets 700 spins (100 per day), at $0.10.",
+                    "links": []
+                  },
+                  {
+                    "text": "Choice: free spins for slots or free chips for blackjack.",
+                    "links": []
+                  },
+                  {
+                    "text": "Rollover: 35x deposit + bonus.",
+                    "links": []
+                  },
+                  {
+                    "text": "Games: $0.10 spins on Coins of Zeus, $0.40 spins on Birds in the City. Spins expire in 48 hours.",
+                    "links": []
+                  },
+                  {
+                    "text": "Max win: calls $30 (tier 1) or $50 (tiers 2 to 5); email $25 (first deposit) or $100 (reactivation).",
+                    "links": []
+                  },
+                  {
+                    "text": "Crypto deposits: an extra $25 match bonus. Sports and Lotto are excluded.",
+                    "links": []
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "text": "In the Bonus Tool, use only the two options highlighted in green:",
+                "links": []
+              },
+              {
+                "type": "img",
+                "src": "images/c-image5.webp"
+              }
+            ]
+          }
+        ],
         "quiz": [
           {
             "question": "Which bonus types may be used in the Bonus Tool for this promotion?",
@@ -4307,67 +5169,17 @@
         ]
       },
       {
-        "id": "ann-52",
-        "category": "Payouts",
-        "section": "Payouts",
-        "title": "Times to call customers",
-        "summary": "No later than 9 PM in the customer's local time.",
-        "body": [
-          "No later than 9 PM in the customer's local time."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "No later than 9 PM in the customer's local time.",
-        "date": "2026-11-27",
-        "theme": "var(--img-a)",
-        "heroLabel": "Payouts",
-        "side": [
-          [
-            "Posted",
-            "Reposted Nov 27"
-          ],
-          [
-            "Source",
-            "Processing announcements"
-          ],
-          [
-            "Also in",
-            "General"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": "",
-        "quiz": [
-          {
-            "question": "What is the latest time to call a customer?",
-            "answers": [
-              "6 PM Costa Rica time",
-              "9 PM in the customer's local time",
-              "11 PM Eastern",
-              "There is no limit"
-            ],
-            "correct": 1,
-            "explanation": "No later than 9 PM in the customer's local time."
-          }
-        ]
-      },
-      {
         "id": "ann-53",
         "category": "Company Announcement",
         "section": "Lottery",
         "title": "Destiny Lotto soft launch",
-        "summary": "Visible to customers, with no marketing yet.",
+        "summary": "Visible to customers, with no marketing yet. Minimum wager $0.01. Maximum payout $22,500 per draw, per household. Sales close 20 minutes before the state's official cut-off. Saved number…",
         "body": [
-          "Visible to customers, with no marketing yet."
+          "Visible to customers, with no marketing yet. Minimum wager $0.01. Maximum payout $22,500 per draw, per household. Sales close 20 minutes before the state's official cut-off. Saved number lists can be moved over from Lotto Pro and Lotto Lux."
         ],
-        "bullets": [
-          "Minimum wager $0.01.",
-          "Maximum payout $22,500 per draw, per household.",
-          "Sales close 20 minutes before the state's official cut-off.",
-          "Saved number lists can be moved over from Lotto Pro and Lotto Lux."
-        ],
+        "bullets": [],
         "action": "",
-        "takeaway": "Visible to customers, with no marketing yet.",
+        "takeaway": "Visible to customers, with no marketing yet. Minimum wager $0.01. Maximum payout $22,500 per draw, per household. Sales close 20 minutes before the state's official cut-off. Saved number…",
         "date": "2026-11-30",
         "theme": "var(--img-d)",
         "heroLabel": "Lottery",
@@ -4406,13 +5218,13 @@
         "category": "Company Announcement",
         "section": "Lottery",
         "title": "Destiny Lotto admin",
-        "summary": "Available through Single Sign-On with Microsoft.",
+        "summary": "Lotto-destiny-admin.betanything.eu, Single Sign-On with Microsoft.",
         "body": [
-          "Available through Single Sign-On with Microsoft."
+          "Lotto-destiny-admin.betanything.eu, Single Sign-On with Microsoft."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "Available through Single Sign-On with Microsoft.",
+        "takeaway": "Lotto-destiny-admin.betanything.eu, Single Sign-On with Microsoft.",
         "date": "2026-11-30",
         "theme": "var(--img-d)",
         "heroLabel": "Lottery",
@@ -4431,7 +5243,13 @@
           ]
         ],
         "screenshots": [],
-        "screenshotNote": ""
+        "screenshotNote": "",
+        "links": [
+          {
+            "label": "Lotto-destiny-admin.betanything.eu",
+            "url": "http://lotto-destiny-admin.betanything.eu"
+          }
+        ]
       },
       {
         "id": "ann-55",
@@ -4460,6 +5278,48 @@
         ],
         "screenshots": [],
         "screenshotNote": "",
+        "details": [
+          {
+            "title": "Website 2.0",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Slack post and CS guide. The guide shows Nov 18 as the planned date; the launch happened Dec 2.",
+                "links": [
+                  {
+                    "label": "Slack post and CS guide",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1796139428782749"
+                  }
+                ]
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "The same top bar logged in or out: Cashier, Promotions, Sports, Casino, Lottery, Horses. The Explore menu is gone.",
+                    "links": []
+                  },
+                  {
+                    "text": "On mobile there is no menu button. Swipe the product bar under the logo.",
+                    "links": []
+                  },
+                  {
+                    "text": "The general page of each vertical is gone. Sports opens Sports Pro, Casino opens Casino Galaxy, Lottery opens Lotto Lux, Horses opens Cashback Racebook.",
+                    "links": []
+                  },
+                  {
+                    "text": "Pending bets: profile icon > Account Activity > Pending Bets.",
+                    "links": []
+                  },
+                  {
+                    "text": "Saved links to product pages keep working. Login and the products themselves do not change.",
+                    "links": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
         "quiz": [
           {
             "question": "How was Website 2.0 launched?",
@@ -4471,47 +5331,6 @@
             ],
             "correct": 0,
             "explanation": "It launched at 6:00 AM and was not announced to customers."
-          }
-        ]
-      },
-      {
-        "id": "ann-56",
-        "category": "Company Announcement",
-        "section": "General",
-        "title": "Add BetAnything to your phone's home screen",
-        "summary": "Customers who ask for an app can follow the step-by-step guide.",
-        "body": [
-          "Customers who ask for an app can follow the step-by-step guide."
-        ],
-        "bullets": [],
-        "action": "",
-        "takeaway": "Customers who ask for an app can follow the step-by-step guide.",
-        "date": "2026-12-03",
-        "theme": "var(--img-b)",
-        "heroLabel": "General",
-        "side": [
-          [
-            "Posted",
-            "Dec 3"
-          ],
-          [
-            "Source",
-            "Company announcements"
-          ]
-        ],
-        "screenshots": [],
-        "screenshotNote": "",
-        "quiz": [
-          {
-            "question": "What should you share with customers who ask for an app?",
-            "answers": [
-              "The step-by-step guide to add BetAnything to the home screen",
-              "A link to the app store",
-              "That there is no way to do it",
-              "A desktop installer"
-            ],
-            "correct": 0,
-            "explanation": "Customers who ask for an app can follow the step-by-step home screen guide."
           }
         ]
       },
@@ -4557,24 +5376,24 @@
         ]
       },
       {
-        "id": "ann-58",
+        "id": "ann-56",
         "category": "Company Announcement",
         "section": "General",
-        "title": "Watchers: new internal chat for customers",
-        "summary": "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand.",
+        "title": "Add BetAnything to your phone's home screen",
+        "summary": "Customers who ask for an app can follow the step-by-step guide.",
         "body": [
-          "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand."
+          "Customers who ask for an app can follow the step-by-step guide."
         ],
         "bullets": [],
         "action": "",
-        "takeaway": "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand.",
-        "date": "2026-12-05",
+        "takeaway": "Customers who ask for an app can follow the step-by-step guide.",
+        "date": "2026-12-03",
         "theme": "var(--img-b)",
         "heroLabel": "General",
         "side": [
           [
             "Posted",
-            "Dec 5 · updated Dec 7"
+            "Dec 3"
           ],
           [
             "Source",
@@ -4583,17 +5402,23 @@
         ],
         "screenshots": [],
         "screenshotNote": "",
+        "links": [
+          {
+            "label": "Step-by-step guide",
+            "url": "https://www.betanything.eu/guides/add-betanything-to-your-home-screen"
+          }
+        ],
         "quiz": [
           {
-            "question": "When does the Watchers launch happen?",
+            "question": "What should you share with customers who ask for an app?",
             "answers": [
-              "Tuesday, Dec 8",
-              "Wednesday morning, Dec 9",
-              "Thursday, Dec 10",
-              "It is already live"
+              "The step-by-step guide to add BetAnything to the home screen",
+              "A link to the app store",
+              "That there is no way to do it",
+              "A desktop installer"
             ],
-            "correct": 1,
-            "explanation": "The launch moved from Tuesday to Wednesday morning, Dec 9."
+            "correct": 0,
+            "explanation": "Customers who ask for an app can follow the step-by-step home screen guide."
           }
         ]
       },
@@ -4602,26 +5427,20 @@
         "category": "Payouts",
         "section": "Payouts",
         "title": "Pending payouts task",
-        "summary": "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority.",
+        "summary": "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority. Review each payout from scratch, leave notes in the payout…",
         "body": [
-          "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority."
+          "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority. Review each payout from scratch, leave notes in the payout manager and GBS, call or email, reject after 24 hours instead of 72, and report errors."
         ],
-        "bullets": [
-          "Review each payout from scratch.",
-          "Leave notes in the payout manager and GBS.",
-          "Call or email.",
-          "Reject after 24 hours instead of 72.",
-          "Report errors."
-        ],
+        "bullets": [],
         "action": "",
-        "takeaway": "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority.",
+        "takeaway": "Assigned to Tier 2 only (Kendall, Luis and Kevin Salazar). Starts at 8 AM Costa Rica time, repeated at 2 PM as a priority. Review each payout from scratch, leave notes in the payout…",
         "date": "2026-12-05",
         "theme": "var(--img-a)",
         "heroLabel": "Payouts",
         "side": [
           [
             "Posted",
-            "Dec 5 · starting the week of Dec 7"
+            "Dec 5, starting the week of Dec 7"
           ],
           [
             "Source",
@@ -4645,19 +5464,104 @@
         ]
       },
       {
+        "id": "ann-58",
+        "category": "Company Announcement",
+        "section": "General",
+        "title": "Watchers, new internal chat for customers",
+        "summary": "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand.",
+        "body": [
+          "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand."
+        ],
+        "bullets": [],
+        "action": "",
+        "takeaway": "The launch moved from Tuesday to Wednesday morning, Dec 9. Review the Watchers CS Guide beforehand.",
+        "date": "2026-12-05",
+        "theme": "var(--img-b)",
+        "heroLabel": "General",
+        "side": [
+          [
+            "Posted",
+            "Dec 5, updated Dec 7"
+          ],
+          [
+            "Source",
+            "Company announcements"
+          ]
+        ],
+        "screenshots": [],
+        "screenshotNote": "",
+        "details": [
+          {
+            "title": "Watchers community chat",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Player-to-player live chat for logged-in customers. It is separate from Intercom support. Slack post and CS guide",
+                "links": [
+                  {
+                    "label": "Slack post and CS guide",
+                    "url": "https://betanysportschat.slack.com/archives/C05JWA4FHM3/p1796491261766289"
+                  }
+                ]
+              },
+              {
+                "type": "ul",
+                "items": [
+                  {
+                    "text": "Where: a gold tab with a people icon on the right edge of every page, under the main menu. It hides while the account menu is open.",
+                    "links": []
+                  },
+                  {
+                    "text": "Rooms: Lobby, Sports, Casino, Live Casino, Lottery and Horses. The room follows the page.",
+                    "links": []
+                  },
+                  {
+                    "text": "Features: text, emoji, stickers, reactions, replies, image and bet sharing, nickname and ready-made avatars (no own photos), report and block.",
+                    "links": []
+                  },
+                  {
+                    "text": "Moderation: moderators can delete messages and block accounts. Staff show a check badge and \"admin\".",
+                    "links": []
+                  },
+                  {
+                    "text": "Delete profile: removes only the chat profile and can be restored within 30 days.",
+                    "links": []
+                  },
+                  {
+                    "text": "\"We do not recognise you\": ask the customer to log out and back in. Escalate as a technical issue if it continues.",
+                    "links": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "quiz": [
+          {
+            "question": "When does the Watchers launch happen?",
+            "answers": [
+              "Tuesday, Dec 8",
+              "Wednesday morning, Dec 9",
+              "Thursday, Dec 10",
+              "It is already live"
+            ],
+            "correct": 1,
+            "explanation": "The launch moved from Tuesday to Wednesday morning, Dec 9."
+          }
+        ]
+      },
+      {
         "id": "ann-60",
         "category": "Payouts",
         "section": "Payouts",
         "title": "Three mandatory payout checks",
-        "summary": "Respect weekly limits based on average deposits. Make sure authorized payouts do not stay stuck in pending. Call customers who have pending requirements when required.",
-        "body": [],
-        "bullets": [
-          "Respect weekly limits based on average deposits.",
-          "Make sure authorized payouts do not stay stuck in pending.",
-          "Call customers who have pending requirements when required."
+        "summary": "Respect weekly limits based on average deposits, make sure authorized payouts do not stay stuck in pending, and call customers who have pending requirements when required.",
+        "body": [
+          "Respect weekly limits based on average deposits, make sure authorized payouts do not stay stuck in pending, and call customers who have pending requirements when required."
         ],
+        "bullets": [],
         "action": "",
-        "takeaway": "Respect weekly limits based on average deposits. Make sure authorized payouts do not stay stuck in pending. Call customers who have pending requirements when required.",
+        "takeaway": "Respect weekly limits based on average deposits, make sure authorized payouts do not stay stuck in pending, and call customers who have pending requirements when required.",
         "date": "2026-12-08",
         "theme": "var(--img-a)",
         "heroLabel": "Payouts",
@@ -4687,7 +5591,7 @@
           }
         ]
       }
-    ];
+    ];;
 
     const legacyQuestions = [
       {category:"Casino Promotion", question:"What percentage of cashback can customers receive when playing Huff & Wolf?", answers:["15%","25%","30%","50%"], correct:1, explanation:"The promotion awards 25% cashback on net losses."},
@@ -4882,6 +5786,8 @@
         image:update.image || "",
         screenshots:update.screenshots || [],
         screenshotNote:update.screenshotNote || "",
+        links:Array.isArray(update.links) ? update.links : [],
+        details:Array.isArray(update.details) ? update.details : [],
         sessionOnly:!!update.sessionOnly,
         updatedAt:update.updatedAt || ""
       };
@@ -5020,11 +5926,21 @@
     }
 
     function seedAnnouncements(){
-      const SEED_KEY = "ba-news-seed-announcements-2026-12";
+      // v2 replaces every built-in announcement (ids ann-*) with the refreshed copy that has links, tables and images.
+      const SEED_KEY = "ba-news-seed-announcements-2026-12b";
       if(safeStorage.getItem(SEED_KEY)) return;
-      const have = new Set(state.updates.map(item => item.id));
-      state.updates = state.updates.concat(JSON.parse(JSON.stringify(announcementUpdates.filter(item => !have.has(item.id)))));
+      const previous = new Map(state.updates.filter(item => String(item.id).startsWith("ann-")).map(item => [item.id,item]));
+      const fresh = JSON.parse(JSON.stringify(announcementUpdates)).map(item => {
+        const old = previous.get(item.id);
+        if(old){
+          if(old.featured) item.featured = true;
+          if(!(item.quiz || []).length && Array.isArray(old.quiz)) item.quiz = old.quiz;
+        }
+        return item;
+      });
+      state.updates = state.updates.filter(item => !String(item.id).startsWith("ann-")).concat(fresh);
       safeStorage.setItem(SEED_KEY,"true");
+      safeStorage.setItem("ba-news-seed-announcements-2026-12","true");
       saveState();
     }
 
@@ -5648,6 +6564,36 @@
       if(state.view === "manager") renderManager();
     }
 
+    function linkifyText(text,links){
+      let html = escapeHtml(text);
+      const used = new Set();
+      (links || []).forEach((link,index) => {
+        const label = escapeHtml(link.label || "");
+        if(!label || !html.includes(label)) return;
+        used.add(index);
+        html = html.replace(label,`<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+      });
+      return {html,used};
+    }
+
+    function renderDetailBlock(block){
+      if(block.type === "p"){
+        const rendered = linkifyText(block.text,block.links);
+        const extra = (block.links || []).filter((_,index) => !rendered.used.has(index)).map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(" · ");
+        return `<p>${rendered.html}${extra ? ` ${extra}` : ""}</p>`;
+      }
+      if(block.type === "ul"){
+        return `<ul>${block.items.map(entry => `<li>${linkifyText(entry.text,entry.links).html}</li>`).join("")}</ul>`;
+      }
+      if(block.type === "table"){
+        return `<div class="detail-table"><table><thead><tr>${block.head.map(cell => `<th>${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+      if(block.type === "img"){
+        return `<figure class="detail-img"><a href="${escapeHtml(block.src)}" target="_blank" rel="noopener"><img src="${escapeHtml(block.src)}" alt="" loading="lazy" decoding="async"></a></figure>`;
+      }
+      return "";
+    }
+
     function openUpdate(id){
       const update = state.updates.find(item => item.id === id);
       if(!update) return;
@@ -5665,11 +6611,21 @@
       $("#modalHero").style.background = "var(--surface-2)";
 
       let bodyHtml = "";
+      const usedLinks = new Set();
       update.body.forEach(paragraph => {
-        bodyHtml += `<p>${escapeHtml(paragraph)}</p>`;
+        const rendered = linkifyText(paragraph,update.links);
+        rendered.used.forEach(index => usedLinks.add(index));
+        bodyHtml += `<p>${rendered.html}</p>`;
       });
       if(update.bullets && update.bullets.length){
         bodyHtml += `<h4>Key points</h4><ul>${update.bullets.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      }
+      (update.details || []).forEach(detail => {
+        bodyHtml += `<h4>${escapeHtml(detail.title)}</h4>${(detail.blocks || []).map(renderDetailBlock).join("")}`;
+      });
+      const looseLinks = (update.links || []).filter((_,index) => !usedLinks.has(index));
+      if(looseLinks.length){
+        bodyHtml += `<h4>Links</h4><ul>${looseLinks.map(link => `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a></li>`).join("")}</ul>`;
       }
       $("#modalBody").innerHTML = `
         <h4>What agents need to know</h4>
@@ -6362,6 +7318,7 @@
       $("#newBody").value = "";
       $("#newAction").value = "";
       $("#newTakeaway").value = "";
+      $("#newLinks").value = "";
       $("#newFeatured").checked = true;
       ["#newQuizQuestion","#newQuizA0","#newQuizA1","#newQuizA2","#newQuizA3","#newQuizExplain"].forEach(id => { $(id).value = ""; });
       $("#newQuizCorrect").value = "0";
@@ -6400,6 +7357,7 @@
       $("#newBody").value = (update.body || []).join("\n\n");
       $("#newAction").value = update.action || "";
       $("#newTakeaway").value = update.takeaway || "";
+      $("#newLinks").value = (update.links || []).map(link => `${link.label} | ${link.url}`).join("\n");
       $("#newFeatured").checked = !!update.featured;
       const firstQuiz = (update.quiz || [])[0];
       $("#newQuizQuestion").value = firstQuiz ? firstQuiz.question : "";
@@ -6438,6 +7396,11 @@
       const date = $("#newDate").value || new Date().toISOString().slice(0,10);
       const action = $("#newAction").value.trim() || "Review the update.";
       const takeaway = $("#newTakeaway").value.trim() || summary;
+      const links = $("#newLinks").value.split(/\n/).map(line => line.trim()).filter(Boolean).map(line => {
+        const [label,...rest] = line.split("|");
+        const url = (rest.join("|") || label).trim();
+        return {label:(rest.length ? label.trim() : url) || url,url};
+      }).filter(link => /^https?:\/\//i.test(link.url));
       const note = $("#screensCaption").value.trim();
       const existing = state.updates.find(item => item.id === state.editingUpdateId);
 
@@ -6481,6 +7444,7 @@
         image:cachedHeroUrl || "",
         screenshots:[...cachedScreenUrls],
         screenshotNote:note,
+        links,
         featured:$("#newFeatured").checked,
         quiz,
         sessionOnly:false,
